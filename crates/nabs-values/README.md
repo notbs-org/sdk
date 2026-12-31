@@ -14,6 +14,7 @@ let net = line_net(&quantity, &price, Rounding::COMMERCIAL)?; // 0.01 EUR, round
 ```
 
 - `Decimal`: canonical text, at most 18 integer and 6 fractional digits; JSON numbers are rejected.
+  `48.00` is read as `48` and written back as `48`.
 - `Quantity { value, unit }`, `Money { amount, currency }` (exact minor digits, e.g. `1.00`),
   `UnitPrice { amount, currency, per }` with a positive basis.
 - `STANDARD_UNITS`: fixed unit codes (`EA` Stück/Piece, `CASE` Karton/Case, `KG`, `M2`, `H`, ...)

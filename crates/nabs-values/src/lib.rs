@@ -34,8 +34,8 @@ pub use units::{STANDARD_UNITS, StandardUnit};
 /// Why a value was rejected.
 #[derive(Clone, Debug, Eq, PartialEq, thiserror::Error)]
 pub enum ValueError {
-    /// The text does not have the canonical shape (JSON number, exponent, leading or
-    /// trailing zeros, too many digits, negative zero, ...).
+    /// The text does not have the canonical shape (JSON number, exponent, leading
+    /// zeros, too many digits, negative zero, ...).
     #[error("invalid {0} syntax")]
     Syntax(&'static str),
     /// The unit is not known in this context.

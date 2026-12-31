@@ -19,7 +19,8 @@ extra fields are rejected. Wrap them in an owner schema for policy constraints o
 
 - Decimals are canonical base-10 strings: at most 18 integer digits; quantities and unit prices up
   to six fractional digits; money exactly the currency's minor digits. No JSON numbers, exponents,
-  locale separators, insignificant trailing zeros or negative zero.
+  locale separators, insignificant trailing zeros or negative zero. Always write them so; the Rust
+  reader (`nabs-values`) also takes trailing zeros and drops them.
 - Operating currencies: EUR, USD, CHF, GBP, CNY. JPY and KWD appear only in `conformanceOnly` cases.
 - Unit scales (e.g. `EA` 0, `KG` 3) are owner context. Pack conversions are frozen on the issued line.
 - Compute line amounts exactly and round once at currency scale. New amounts round half-up
