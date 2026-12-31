@@ -11,6 +11,7 @@ pub(crate) const FRACTION_DIGITS: u8 = 6;
 
 /// Canonical exact decimal: `0`, `12`, `-0.125`. No exponent, sign `+`, leading zeros,
 /// trailing fractional zeros or negative zero. At most 18 integer and 6 fractional digits.
+/// Trailing fractional zeros are read (`48.00`) and never written (`48`).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub struct Decimal {
     /// Value × 10^scale. Fits easily: |units| < 10^24.
@@ -122,10 +123,7 @@ impl FromStr for Decimal {
         let syntax = ValueError::Syntax("decimal");
         let (negative, whole, fraction) = split(text).ok_or(syntax.clone())?;
         let fraction = fraction.unwrap_or("");
-        if whole.len() > INTEGER_DIGITS
-            || fraction.len() > usize::from(FRACTION_DIGITS)
-            || fraction.ends_with('0')
-        {
+        if whole.len() > INTEGER_DIGITS || fraction.len() > usize::from(FRACTION_DIGITS) {
             return Err(syntax);
         }
         let units: i128 = format!("{whole}{fraction}")
@@ -135,10 +133,7 @@ impl FromStr for Decimal {
             return Err(syntax);
         }
         let scale = u8::try_from(fraction.len()).map_err(|_| syntax)?;
-        Ok(Self {
-            units: if negative { -units } else { units },
-            scale,
-        })
+        Self::new(if negative { -units } else { units }, scale)
     }
 }
 
@@ -193,6 +188,23 @@ mod tests {
     }
 
     #[test]
+    fn reads_trailing_zeros_and_writes_none() {
+        for (text, canonical) in [
+            ("48.00", "48"),
+            ("2.50", "2.5"),
+            ("-1.10", "-1.1"),
+            ("0.00", "0"),
+            ("10", "10"),
+        ] {
+            let value: Decimal = text.parse().unwrap();
+            assert_eq!(value.to_string(), canonical);
+            assert_eq!(value, canonical.parse().unwrap());
+        }
+        // More digits than fit are refused, zeros or not.
+        assert!("1.0000000".parse::<Decimal>().is_err());
+    }
+
+    #[test]
     fn rejects_non_canonical() {
         for text in [
             "",
@@ -202,7 +214,6 @@ mod tests {
             "01",
             "1.",
             ".5",
-            "1.50",
             "1e3",
             "2,5",
             " 1",
