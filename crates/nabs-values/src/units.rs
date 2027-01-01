@@ -17,7 +17,8 @@ const fn unit(code: &'static str, name_de: &'static str, name_en: &'static str) 
 }
 
 /// The fixed standard units in display order: counts, packages, mass, length, area, volume,
-/// time, a flat rate (`LS`, the UN/ECE lump sum) and a few measures used by article attributes. Codes never change once published.
+/// time, a flat rate (`LS`, the UN/ECE lump sum) and
+/// measures that describe an article. Codes never change once published.
 pub const STANDARD_UNITS: &[StandardUnit] = &[
     unit("EA", "Stück", "Piece"),
     unit("SET", "Satz", "Set"),
@@ -45,6 +46,17 @@ pub const STANDARD_UNITS: &[StandardUnit] = &[
     unit("PCT", "Prozent", "Percent"),
     unit("V", "Volt", "Volt"),
     unit("KW", "Kilowatt", "Kilowatt"),
+    unit("W", "Watt", "Watt"),
+    unit("A", "Ampere", "Ampere"),
+    unit("HZ", "Hertz", "Hertz"),
+    unit("MM2", "Quadratmillimeter", "Square millimetre"),
+    unit("N", "Newton", "Newton"),
+    unit("NM", "Newtonmeter", "Newton metre"),
+    unit("RPM", "Umdrehungen pro Minute", "Revolutions per minute"),
+    unit("BAR", "Bar", "Bar"),
+    unit("LMIN", "Liter pro Minute", "Litres per minute"),
+    unit("M3H", "Kubikmeter pro Stunde", "Cubic metres per hour"),
+    unit("CEL", "Grad Celsius", "Degrees Celsius"),
 ];
 
 impl StandardUnit {
